@@ -948,21 +948,13 @@ with st.sidebar:
         disabled=not state.messages,
     )
 
-    with st.popover(
-        "🗑 Clear conversation",
-        use_container_width=True,
-    ):
-        st.write(
-            "Are you sure you want to delete this conversation?"
-        )
-
-        st.button(
-            "Yes, clear chat",
-            on_click=clear_chat,
-            type="primary",
-            use_container_width=True,
-            key="clear_confirm",
-        )
+    st.button(
+    "🗑 Clear conversation",
+    on_click=clear_chat,
+    use_container_width=True,
+    disabled=not state.messages,
+    key="clear_chat_button",
+)
 
     st.divider()
 
