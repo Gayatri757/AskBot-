@@ -5,3 +5,5 @@ google-genai==1.68.0
 python-dotenv==1.2.4
 requests==2.34.2
 streamlit-mic-recorder==0.0.8
+
+gunicorn
