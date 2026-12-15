@@ -20,7 +20,7 @@ Features:
 Install:
 pip install streamlit requests streamlit-mic-recorder
 """
-
+import os
 import base64
 from datetime import datetime
 
@@ -35,7 +35,15 @@ import textwrap
 # CONFIGURATION
 # =========================================================
 
-API = "http://127.0.0.1:5000/api"
+try:
+    API_BASE_URL = st.secrets["API_BASE_URL"]
+except (KeyError, FileNotFoundError):
+    API_BASE_URL = os.getenv(
+        "API_BASE_URL",
+        "http://127.0.0.1:5000"
+    )
+
+API = API_BASE_URL.rstrip("/") + "/api"
 
 LANGUAGES = [
     "Auto",
